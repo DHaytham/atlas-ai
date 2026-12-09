@@ -7,10 +7,32 @@ from processor import (
     count_unique_words
 ) 
 
+from document import load_document
+
 print("Welcome to ATLAS AI!")
 
 # Input
-text = input("Enter your text: ")
+print("\n1. Enter text manually")
+print("2. Analyze a text document")
+
+choice = input("Choose an option: ").strip()
+
+if choice == "1":
+    text = input("Enter your text: ")
+
+elif choice == "2":
+    file_path = input("Enter file path: ")
+
+    try:
+        text = load_document(file_path)
+
+    except FileNotFoundError:
+        raise SystemExit("Error: Document not found.")
+    except (PermissionError, IsADirectoryError):
+        raise SystemExit("Error: Unable to read the specified path.")
+
+else:
+    raise SystemExit("Invalid choice.")
 
 # Processing
 normalized_text = normalize_text(text)
