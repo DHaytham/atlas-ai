@@ -1,4 +1,11 @@
 # ATLAS AI - Text Processing Engine
+from processor import (
+    normalize_text, 
+    split_words,
+    count_words,
+    count_characters,
+    count_unique_words
+) 
 
 print("Welcome to ATLAS AI!")
 
@@ -6,14 +13,14 @@ print("Welcome to ATLAS AI!")
 text = input("Enter your text: ")
 
 # Processing
-normalized_text = text.lower()
-words = normalized_text.split()
+normalized_text = normalize_text(text)
+words = split_words(normalized_text)
 unique_words = set(words)
 
 
-word_count = len(words)
-char_count = len(text)
-unique_word_count = len(unique_words)
+word_count = count_words(words)
+char_count = count_characters(text)
+unique_word_count = count_unique_words(words)
 
 # Output
 print("\n--- Text Analysis ---")
