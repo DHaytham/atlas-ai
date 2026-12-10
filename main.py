@@ -4,7 +4,8 @@ from processor import (
     split_words,
     count_words,
     count_characters,
-    count_unique_words
+    count_unique_words,
+    count_word_frequencies
 ) 
 
 from document import load_document
@@ -34,6 +35,8 @@ elif choice == "2":
 else:
     raise SystemExit("Invalid choice.")
 
+
+
 # Processing
 normalized_text = normalize_text(text)
 words = split_words(normalized_text)
@@ -43,6 +46,7 @@ unique_words = set(words)
 word_count = count_words(words)
 char_count = count_characters(text)
 unique_word_count = count_unique_words(words)
+word_frequency = count_word_frequencies(words)
 
 # Output
 print("\n--- Text Analysis ---")
@@ -53,3 +57,4 @@ print("Unique words:", sorted(unique_words))
 print("Word count:", word_count)
 print("Character count:", char_count)
 print("Unique word count:", unique_word_count)
+print("Frequency of each word: ", word_frequency)
