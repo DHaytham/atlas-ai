@@ -1,0 +1,4 @@
+Artificial intelligence is transforming the world.
+Machine learning allows computers to learn from data.
+AI engineers build intelligent applications.
+Python is an important programming language for AI.
