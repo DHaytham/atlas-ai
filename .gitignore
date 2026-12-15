@@ -11,3 +11,6 @@ __pycache__/
 
 # IDE settings
 .vscode/
+
+# Testing cache
+.pytest_cache/
